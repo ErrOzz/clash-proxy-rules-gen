@@ -237,7 +237,7 @@ payload:
   - DOMAIN-SUFFIX,liberation.fr
   - DOMAIN-SUFFIX,libgen.is
   - DOMAIN-SUFFIX,libgen.li
-  - DOMAIN-SUFFIX,libgen.rs 
+  - DOMAIN-SUFFIX,libgen.rs
   - DOMAIN-SUFFIX,libgen.st
   - DOMAIN-SUFFIX,liga.net
   - DOMAIN-SUFFIX,linktr.ee
@@ -267,7 +267,7 @@ payload:
   - DOMAIN-SUFFIX,merezha.co
   - DOMAIN-SUFFIX,meta.com
   - DOMAIN-SUFFIX,metacritic.com
-  - DOMAIN-SUFFIX,metamedia.zone
+  - DOMAIN-SUFFIX,metamedia.zone 
   - DOMAIN-SUFFIX,metla.press
   - DOMAIN-SUFFIX,copilot.microsoft.com
   - DOMAIN-SUFFIX,designer.microsoft.com
@@ -337,7 +337,6 @@ payload:
   - DOMAIN-SUFFIX,patreon.com
   - DOMAIN-SUFFIX,pcgamesn.com
   - DOMAIN-SUFFIX,pexels.com
-  - DOMAIN-SUFFIX,phantom.app
   - DOMAIN-SUFFIX,pixiv.net
   - DOMAIN-SUFFIX,platforma.international
   - DOMAIN-SUFFIX,polit.ru
@@ -345,7 +344,7 @@ payload:
   - DOMAIN-SUFFIX,politico.eu
   - DOMAIN-SUFFIX,politiken.dk
   - DOMAIN-SUFFIX,politis.com.cy
-  - DOMAIN-SUFFIX,politzek.org 
+  - DOMAIN-SUFFIX,politzek.org
   - DOMAIN-SUFFIX,pornolab.net
   - DOMAIN-SUFFIX,posle.media
   - DOMAIN-SUFFIX,postimees.ee
@@ -377,7 +376,7 @@ payload:
   - DOMAIN-SUFFIX,republic.ru 
   - DOMAIN-SUFFIX,resistancetheatre.org
   - DOMAIN-SUFFIX,rezka.ag
-  - DOMAIN-SUFFIX,rezonans.media 
+  - DOMAIN-SUFFIX,rezonans.media
   - DOMAIN-SUFFIX,rferl.org
   - DOMAIN-SUFFIX,roar-review.com
   - DOMAIN-SUFFIX,root-nation.com
@@ -470,7 +469,7 @@ payload:
   - DOMAIN-SUFFIX,upskillstutor.com
   - DOMAIN-SUFFIX,uquiz.com
   - DOMAIN-SUFFIX,usa.one
-  - DOMAIN-SUFFIX,verbformen.ru
+  - DOMAIN-SUFFIX,verbformen.ru 
   - DOMAIN-SUFFIX,verbformen.com
   - DOMAIN-SUFFIX,verbformen.net 
   - DOMAIN-SUFFIX,verstka.media
@@ -512,3 +511,35 @@ payload:
   - DOMAIN-SUFFIX,z-library.sk
   - DOMAIN-SUFFIX,zona.media
   - DOMAIN-SUFFIX,zomro.com
+  - DOMAIN-SUFFIX,backpack.app
+  - DOMAIN-SUFFIX,backpack.exchange
+  - DOMAIN-SUFFIX,blockchain.info
+  - DOMAIN-SUFFIX,bpx.ninja
+  - DOMAIN-SUFFIX,bpx.works
+  - DOMAIN-SUFFIX,chainid.network
+  - DOMAIN-SUFFIX,coinmarketcap.com
+  - DOMAIN-SUFFIX,contentful.com
+  - DOMAIN-SUFFIX,eascdn.net
+  - DOMAIN-SUFFIX,exodus.io
+  - DOMAIN-SUFFIX,expo.dev
+  - DOMAIN-SUFFIX,hyperliquid.xyz
+  - DOMAIN-SUFFIX,infura.io
+  - DOMAIN-SUFFIX,keeperwallet.com
+  - DOMAIN-SUFFIX,li.fi
+  - DOMAIN-SUFFIX,li.quest
+  - DOMAIN-SUFFIX,livingroomofsatoshi.com
+  - DOMAIN-SUFFIX,madlads.com
+  - DOMAIN-SUFFIX,metamask.io
+  - DOMAIN-SUFFIX,moonpay.com
+  - DOMAIN-SUFFIX,onramper.com
+  - DOMAIN-SUFFIX,phantom.app
+  - DOMAIN-SUFFIX,polymarket.com
+  - DOMAIN-SUFFIX,polymarket-upload.s3.us-east-2.amazonaws.com
+  - DOMAIN-SUFFIX,sevenseas.capital
+  - DOMAIN-SUFFIX,slush.app
+  - DOMAIN-SUFFIX,tonapi.io
+  - DOMAIN-SUFFIX,tonkeeper.com
+  - DOMAIN-SUFFIX,trongrid.io
+  - DOMAIN-SUFFIX,walletconnect.org
+  - DOMAIN-SUFFIX,xnftdata.com
+  - DOMAIN-SUFFIX,xnfts.dev
