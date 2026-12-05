@@ -2,7 +2,7 @@
 10minutemail.com
 10minutemail.net
 15min.lt
-1lordserials.info # not available
+1lordserials.info
 24chasa.bg
 3dyuriki.com
 444.hu
@@ -213,7 +213,7 @@ joyreactor.cc
 jsfiddle.net
 jut.su
 kaleido.ai
-kara.su
+kara.su # not available
 kasparov.ru # not available
 kavkaz-uzel.eu
 kavkazr.com
@@ -474,7 +474,7 @@ unian.net
 upskillstutor.com
 uquiz.com
 usa.one
-verbformen.ru # not available
+verbformen.ru
 verbformen.com
 verbformen.net # not available
 verstka.media
@@ -520,12 +520,12 @@ zomro.com
 backpack.app
 backpack.exchange
 blockchain.info
-bpx.ninja
-bpx.works
+bpx.ninja # not available
+bpx.works # not available
 chainid.network
 coinmarketcap.com
 contentful.com
-eascdn.net
+eascdn.net # not available
 exodus.io
 expo.dev
 hyperliquid.xyz
@@ -547,6 +547,6 @@ tonapi.io
 tonkeeper.com
 trongrid.io
 walletconnect.org
-xnftdata.com
+xnftdata.com # not available
 xnfts.dev
 # end for crypto wallets
