@@ -3,9 +3,9 @@ payload:
   - DOMAIN-SUFFIX,10minutemail.com
   - DOMAIN-SUFFIX,10minutemail.net
   - DOMAIN-SUFFIX,15min.lt
-  - DOMAIN-SUFFIX,1lordserials.info 
+  - DOMAIN-SUFFIX,1lordserials.info
   - DOMAIN-SUFFIX,24chasa.bg
-  - DOMAIN-SUFFIX,3dyuriki.com
+  - DOMAIN-SUFFIX,3dyuriki.com 
   - DOMAIN-SUFFIX,444.hu
   - DOMAIN-SUFFIX,4freerussia.org
   - DOMAIN-SUFFIX,9tv.co.il
@@ -212,7 +212,7 @@ payload:
   - DOMAIN-SUFFIX,jsfiddle.net
   - DOMAIN-SUFFIX,jut.su
   - DOMAIN-SUFFIX,kaleido.ai
-  - DOMAIN-SUFFIX,kara.su
+  - DOMAIN-SUFFIX,kara.su 
   - DOMAIN-SUFFIX,kasparov.ru 
   - DOMAIN-SUFFIX,kavkaz-uzel.eu
   - DOMAIN-SUFFIX,kavkazr.com
@@ -305,7 +305,7 @@ payload:
   - DOMAIN-SUFFIX,novayapolsha.pl
   - DOMAIN-SUFFIX,novyny.live
   - DOMAIN-SUFFIX,nrc.nl
-  - DOMAIN-SUFFIX,ntc.party 
+  - DOMAIN-SUFFIX,ntc.party
   - DOMAIN-SUFFIX,nxp.com
   - DOMAIN-SUFFIX,nyaa.si
   - DOMAIN-SUFFIX,oaistatic.com
@@ -469,7 +469,7 @@ payload:
   - DOMAIN-SUFFIX,upskillstutor.com
   - DOMAIN-SUFFIX,uquiz.com
   - DOMAIN-SUFFIX,usa.one
-  - DOMAIN-SUFFIX,verbformen.ru 
+  - DOMAIN-SUFFIX,verbformen.ru
   - DOMAIN-SUFFIX,verbformen.com
   - DOMAIN-SUFFIX,verbformen.net 
   - DOMAIN-SUFFIX,verstka.media
@@ -514,12 +514,13 @@ payload:
   - DOMAIN-SUFFIX,backpack.app
   - DOMAIN-SUFFIX,backpack.exchange
   - DOMAIN-SUFFIX,blockchain.info
-  - DOMAIN-SUFFIX,bpx.ninja
-  - DOMAIN-SUFFIX,bpx.works
+  - DOMAIN-SUFFIX,bpx.ninja 
+  - DOMAIN-SUFFIX,bpx.works 
   - DOMAIN-SUFFIX,chainid.network
+  - DOMAIN-SUFFIX,coingate.com
   - DOMAIN-SUFFIX,coinmarketcap.com
   - DOMAIN-SUFFIX,contentful.com
-  - DOMAIN-SUFFIX,eascdn.net
+  - DOMAIN-SUFFIX,eascdn.net 
   - DOMAIN-SUFFIX,exodus.io
   - DOMAIN-SUFFIX,expo.dev
   - DOMAIN-SUFFIX,hyperliquid.xyz
@@ -541,5 +542,5 @@ payload:
   - DOMAIN-SUFFIX,tonkeeper.com
   - DOMAIN-SUFFIX,trongrid.io
   - DOMAIN-SUFFIX,walletconnect.org
-  - DOMAIN-SUFFIX,xnftdata.com
+  - DOMAIN-SUFFIX,xnftdata.com 
   - DOMAIN-SUFFIX,xnfts.dev
