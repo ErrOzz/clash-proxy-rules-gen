@@ -1,10 +1,24 @@
 providers:
   ProviderOne:
     type: plain
+    mode: remote # remote (default): Clash proxy-providers | static: fetched on server into extra_servers.yaml
+    interval: 43200 # seconds, default 12h (used for remote mode)
     urls:
       - "https://example.com/raw/config1"
-      
+
   ProviderTwo:
     type: base64
+    mode: remote
+    interval: 43200
     urls:
       - "https://example.com/sub"
+    # Optional health-check override for remote mode:
+    # health_check:
+    #   enable: true
+    #   url: "http://www.gstatic.com/generate_204"
+    #   interval: 300
+    #   lazy: true
+    # Optional HTTP headers for remote mode (e.g. User-Agent):
+    # header:
+    #   User-Agent:
+    #     - "v2rayN/6.23"

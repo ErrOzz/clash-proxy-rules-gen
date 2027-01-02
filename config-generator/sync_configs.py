@@ -186,16 +186,16 @@ def build_client_proxy(client, inbound, stream_settings, general_settings):
 
     return proxy
     
-def main(force_sync=False):
-    # 0. Update Extra Servers from Subscriptions
-    has_changes = fetch_subs.update_extra_servers(verbose=force_sync)
+def main(force_sync=False, dry_run=False):
+    # 0. Update Static Extra Servers from Subscriptions (remote ones are handled by Clash proxy-providers)
+    has_changes = fetch_subs.update_extra_servers(verbose=(force_sync or dry_run))
 
-    if not has_changes and not force_sync:
-        log("⏸️ No technical changes in external providers. Skipped.")
+    if not has_changes and not force_sync and not dry_run:
+        log("⏸️ No technical changes in static external providers. Skipped.")
         return
     
     # 1. Create API Session
-    log("🔄 Sync started. Processing configurations...")
+    log("🔄 Sync started. Processing configurations..." + (" [DRY-RUN]" if dry_run else ""))
 
     session = get_panel_session()
     if not session: 
@@ -227,8 +227,18 @@ def main(force_sync=False):
                     clients_proxies_map[email] = []
                 clients_proxies_map[email].append(proxy)
 
-    # 4. Load Extra Servers (Dynamic Dict)
+    # 4. Load Static Extra Servers & Remote Proxy Providers
     providers_dict = load_extra_servers()
+    remote_providers = fetch_subs.get_remote_providers()
+    # Keep only dict entries with actual proxy lists (guard against legacy list/empty structure)
+    static_providers = {
+        name: proxies
+        for name, proxies in providers_dict.items()
+        if isinstance(proxies, list) and proxies and name not in remote_providers
+    }
+    all_external_names = list(remote_providers.keys()) + [
+        name for name in static_providers.keys() if name not in remote_providers
+    ]
 
     # 5. Setup Template
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -249,10 +259,12 @@ def main(force_sync=False):
     os.makedirs(output_dir, exist_ok=True)
     
     for email, panel_proxies in clients_proxies_map.items():
-        # Render template passing dynamic lists
+        # Render template passing panel proxies, static providers, and remote proxy-providers
         raw_content = template.render(
             panel_proxies=panel_proxies,
-            providers=providers_dict,
+            providers=static_providers,
+            remote_providers=remote_providers,
+            all_external_names=all_external_names,
             rule_provider_url=RULE_PROVIDER_URL
         )
         config_content = strip_comments(raw_content)
@@ -284,6 +296,10 @@ def main(force_sync=False):
         generated_files_content[index_filename] = {'content': '\n'.join(index_lines)}
 
     # 8. Upload
+    if dry_run:
+        log(f"🧪 Dry-run complete! Saved {len(generated_files_content) - (1 if GITHUB_USERNAME else 0)} config(s) locally to {output_dir}. Gist upload skipped.")
+        return
+
     if generated_files_content:
         update_gist(generated_files_content)
         log(f"✅ Sync complete! Uploaded {len(generated_files_content)} configurations.")
@@ -291,6 +307,8 @@ def main(force_sync=False):
         log("⚠️ No configs generated")
 
 if __name__ == "__main__":
-    # If the user passes --force, we force sync even if no changes detected
+    # --force: sync even if no static provider changes detected
+    # --dry-run: render locally to generated_configs/ without uploading to Gist
     is_forced = '--force' in sys.argv
-    main(force_sync=is_forced)
+    is_dry_run = '--dry-run' in sys.argv
+    main(force_sync=is_forced, dry_run=is_dry_run)

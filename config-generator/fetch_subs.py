@@ -158,10 +158,109 @@ def fetch_and_parse(url, is_base64=False, prefix="Node"):
         log(f"⚠️ Error fetching {url}: {e}")
         return []
 
+def load_providers_config(base_dir=None):
+    """
+    Loads .providers.yaml and returns the providers dict (or empty dict).
+    """
+    if base_dir is None:
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+    providers_file = os.path.join(base_dir, '.providers.yaml')
+    if not os.path.exists(providers_file):
+        return {}
+    try:
+        with open(providers_file, 'r', encoding='utf-8') as f:
+            config = yaml.safe_load(f) or {}
+        return config.get('providers', {}) or {}
+    except Exception as e:
+        log(f"❌ Error loading .providers.yaml: {e}")
+        return {}
+
+def _safe_provider_id(name, index=0):
+    """
+    Produces a safe ASCII/slug filename & key for Mihomo proxy-providers.
+    """
+    ascii_part = ''.join(c.lower() if c.isascii() and c.isalnum() else '_' for c in name)
+    ascii_part = '_'.join(part for part in ascii_part.split('_') if part)
+    if not ascii_part:
+        ascii_part = f"provider_{index + 1}"
+    return ascii_part
+
+def get_remote_providers(base_dir=None):
+    """
+    Returns remote proxy-providers metadata derived from .providers.yaml.
+    Providers default to mode='remote' unless explicitly set to mode='static'.
+    Returns a dict:
+      {
+        provider_display_name: [
+          {
+            'id': '<safe_id>',
+            'url': 'https://...',
+            'path': './proxy_providers/<safe_id>.yaml',
+            'interval': 1800,
+            'health_check': {...},
+            'header': {...} (optional),
+          },
+          ...
+        ]
+      }
+    """
+    providers_config = load_providers_config(base_dir)
+    remote = {}
+    used_ids = set()
+
+    for p_idx, (provider_name, settings) in enumerate(providers_config.items()):
+        settings = settings or {}
+        mode = str(settings.get('mode', 'remote')).lower()
+        if mode != 'remote':
+            continue
+
+        urls = [u for u in (settings.get('urls') or []) if u]
+        if not urls:
+            continue
+
+        interval = int(settings.get('interval', 43200))
+        default_hc = {
+            'enable': True,
+            'url': 'http://www.gstatic.com/generate_204',
+            'interval': 300,
+            'lazy': True,
+        }
+        health_check = settings.get('health_check', default_hc)
+        header = settings.get('header')
+
+        base_id = _safe_provider_id(provider_name, p_idx)
+        entries = []
+        for u_idx, url in enumerate(urls):
+            candidate = base_id if len(urls) == 1 else f"{base_id}_{u_idx + 1}"
+            unique_id = candidate
+            suffix = 2
+            while unique_id in used_ids:
+                unique_id = f"{candidate}_{suffix}"
+                suffix += 1
+            used_ids.add(unique_id)
+
+            entry = {
+                'id': unique_id,
+                'url': url,
+                'path': f"./proxy_providers/{unique_id}.yaml",
+                'interval': interval,
+                'health_check': health_check,
+            }
+            if header:
+                entry['header'] = header
+            entries.append(entry)
+
+        if entries:
+            remote[provider_name] = entries
+
+    return remote
+
 def update_extra_servers(verbose=False):
     """
-    Reads providers.yaml, fetches all subscriptions dynamically.
-    If a provider fails, falls back to existing nodes.
+    Reads providers.yaml, fetches subscriptions ONLY for providers with mode='static'.
+    Providers with mode='remote' (the default) are consumed directly by Clash clients
+    via proxy-providers and are skipped here.
+    If a static provider fails, falls back to existing nodes.
     Saves to extra_servers.yaml only if there are technical changes.
     """
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -180,13 +279,17 @@ def update_extra_servers(verbose=False):
         except Exception:
             pass
 
-    with open(providers_file, 'r', encoding='utf-8') as f:
-        config = yaml.safe_load(f)
-
-    providers_config = config.get('providers', {})
+    providers_config = load_providers_config(base_dir)
     extra_servers = {}
 
     for provider_name, settings in providers_config.items():
+        settings = settings or {}
+        mode = str(settings.get('mode', 'remote')).lower()
+        if mode != 'static':
+            if verbose:
+                log(f"⏭️ Skipping [{provider_name}] (mode={mode}, handled by client proxy-providers).")
+            continue
+
         is_base64 = settings.get('type') == 'base64'
         urls = settings.get('urls', [])
         provider_proxies = []
@@ -226,6 +329,19 @@ def update_extra_servers(verbose=False):
                 cleaned_proxies.append(json.dumps(p_copy, sort_keys=True))
             state[provider] = sorted(cleaned_proxies)
         return state
+
+    if not extra_servers and not existing_servers:
+        return False
+
+    if not extra_servers and existing_servers:
+        # All providers switched to remote (or removed) — clear extra_servers.yaml without triggering spurious sync loops
+        try:
+            with open(output_file, 'w', encoding='utf-8') as f:
+                yaml.dump({}, f, default_flow_style=False, allow_unicode=True, sort_keys=False)
+            return False
+        except Exception as e:
+            log(f"❌ Failed to clear extra_servers.yaml: {e}")
+            return False
 
     if get_hashable_state(extra_servers) == get_hashable_state(existing_servers):
         return False

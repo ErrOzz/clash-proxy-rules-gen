@@ -54,12 +54,31 @@ proxies:
   - {{ proxy | to_yaml | indent(4) }}
   {% endfor %}
   
-  # --- External Providers ---
+  # --- Static External Providers (mode: static) ---
   {% for provider, proxies in providers.items() -%}
   {% for proxy in proxies -%}
   - {{ proxy | to_yaml | indent(4) }}
   {% endfor -%}
   {% endfor %}
+
+{% if remote_providers|length > 0 %}
+proxy-providers:
+  {% for provider, entries in remote_providers.items() -%}
+  {% for entry in entries -%}
+  {{ entry.id }}:
+    type: http
+    url: "{{ entry.url }}"
+    path: {{ entry.path }}
+    interval: {{ entry.interval }}
+    health-check:
+      {{ entry.health_check | to_yaml | indent(6) }}
+    {%- if entry.header is defined and entry.header %}
+    header:
+      {{ entry.header | to_yaml | indent(6) }}
+    {%- endif %}
+  {% endfor -%}
+  {% endfor %}
+{% endif %}
 
 proxy-groups:
   # --- 1. HIDDEN AUTO GROUPS (Flat Logic) ---
@@ -69,7 +88,7 @@ proxy-groups:
     url: 'http://www.gstatic.com/generate_204'
     interval: 300
     proxies:
-      {% if providers|length > 0 %}
+      {% if all_external_names|length > 0 %}
       - 🌐 Public Providers
       {% endif %}
       - 🏠 Private Server
@@ -81,7 +100,7 @@ proxy-groups:
     interval: 300
     proxies:
       - 🏠 Private Server
-      {% if providers|length > 0 %}
+      {% if all_external_names|length > 0 %}
       - 🌐 Public Providers
       {% endif %}
 
@@ -91,7 +110,7 @@ proxy-groups:
     proxies:
       - ♻️ Auto (Public First)
       - ♻️ Auto (Private First)
-      {% if providers|length > 0 %}
+      {% if all_external_names|length > 0 %}
       - 🌐 Public Providers
       {% endif %}
       - 🏠 Private Server
@@ -103,13 +122,21 @@ proxy-groups:
       - 🚀 PROXY
 
   # --- 3. SPECIFIC NODE SELECTORS (Middle of the UI) ---
-  {% for provider, proxies in providers.items() %}
+  {% for provider in all_external_names %}
   - name: 🗂️ {{ provider }}
     type: select
+    {%- if provider in providers and providers[provider]|length > 0 %}
     proxies:
-      {% for proxy in proxies -%}
+      {% for proxy in providers[provider] -%}
       - "{{ proxy.name }}"
       {% endfor %}
+    {%- endif %}
+    {%- if provider in remote_providers and remote_providers[provider]|length > 0 %}
+    use:
+      {% for entry in remote_providers[provider] -%}
+      - {{ entry.id }}
+      {% endfor %}
+    {%- endif %}
   {% endfor %}
 
   # --- 4. RARE SETTINGS & ROUTING (Bottom of the UI) ---
@@ -118,7 +145,7 @@ proxy-groups:
     proxies:
       - ♻️ Auto (Public First)
       - 🏠 Private Server
-      {% if providers|length > 0 %}
+      {% if all_external_names|length > 0 %}
       - 🌐 Public Providers
       {% endif %}
 
@@ -127,15 +154,15 @@ proxy-groups:
     proxies:
       - ♻️ Auto (Private First)
       - 🏠 Private Server
-      {% if providers|length > 0 %}
+      {% if all_external_names|length > 0 %}
       - 🌐 Public Providers
       {% endif %}
 
-  {% if providers|length > 0 %}
+  {% if all_external_names|length > 0 %}
   - name: 🌐 Public Providers
     type: select
     proxies:
-      {% for provider in providers.keys() -%}
+      {% for provider in all_external_names -%}
       - 🗂️ {{ provider }}
       {% endfor %}
   {% endif %}
